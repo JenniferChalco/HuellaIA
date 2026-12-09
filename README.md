@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+# 🐾 HuellaIA
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil comunitaria desarrollada en **React Native + Expo** que conecta a ciudadanos de **Cuenca, Ecuador** para reportar mascotas extraviadas o encontradas y acelerar su reencuentro mediante comparación visual asistida por **Inteligencia Artificial (Google Gemini)**.
 
-## Get started
+---
 
-1. Install dependencies
+## 👥 Integrantes
 
+- **Tomás Matías Vera Pesantes y Jennifer Estefania Chalco Aucay** — Desarrollo Mobile, Arquitectura e Integración IA
+
+---
+
+## 🌍 Problemática Social que Resuelve
+
+Cuando una mascota se extravía o es rescatada en la vía pública en Cuenca, los avisos suelen publicarse de forma desordenada en distintas redes sociales, historias temporales o chats vecinales. Esto provoca que:
+- Quien encuentra un animal no sepa rápidamente si alguien ya lo está buscando.
+- Los dueños de mascotas perdidas deban revisar decenas de publicaciones sin filtros ni comparación visual.
+- Se pierdan horas críticas en las que el animal puede desplazarse lejos de su zona inicial.
+
+**HuellaIA** resuelve esta fragmentación centralizando los reportes geolocalizados por sector en una sola plataforma y aplicando **visión artificial multimodal (Gemini Flash)** para identificar automáticamente especie, coloración y rasgos físicos a partir de una fotografía, mostrando el porcentaje de similitud frente a los reportes activos.
+
+---
+
+## ✅ Módulos y Funcionalidades Completados
+
+1. **Módulo de Exploración Comunitaria (`src/app/(tabs)/index.tsx`)**
+   - Visualización de reportes de mascotas perdidas y encontradas en Cuenca.
+   - Filtrado rápido por estado (`Todos`, `Perdidos`, `Encontrados`).
+   - Marcado de casos como **Resuelto** o reapertura desde cada tarjeta (`ReporteCard`).
+
+2. **Módulo de Registro de Reportes (`src/app/(tabs)/reportar.tsx`)**
+   - Selección de tipo de reporte (`Perdido` / `Encontrado`) y captura/selección de fotografía (`ImagePickerBox`).
+   - Validación estricta de campos (nombre/referencia, color/pelaje, sector, descripción detallada y contacto) mediante **React Hook Form + Zod**.
+
+3. **Módulo de Búsqueda Visual con IA (`src/app/(tabs)/buscar.tsx` & `geminiService.ts`)**
+   - Envío de fotografía en Base64 junto con el catálogo de reportes activos hacia **Google Gemini API**.
+   - Extracción estructurada en JSON de rasgos físicos detectados y ranking de coincidencias con porcentaje de similitud y justificación (`MatchCard`).
+
+4. **Arquitectura y Calidad de Código**
+   - Organización por **Vertical Slicing** (`src/features/mascotas/`, `src/shared/`, `src/app/`).
+   - Regla de mantenibilidad estricta: **≤ 128 líneas por archivo**.
+   - Interfaz minimalista **Dark Mode** de alto contraste en escala de negros, blancos y grises neutros.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+- **Framework:** Expo / React Native + TypeScript
+- **Navegación:** Expo Router (Tabs + Stack)
+- **Formularios y Validación:** React Hook Form + Zod
+- **Multimedia:** `expo-image-picker`
+- **Inteligencia Artificial:** Google Gemini API (`gemini-2.5-flash`)
+
+---
+
+## 🚀 Instalación y Ejecución Local
+
+1. **Clonar el repositorio e ingresar a la carpeta del proyecto:**
    ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+   git clone <url-del-repositorio>
+   cd HuellaIA
