@@ -13,10 +13,19 @@ export interface ReporteMascota {
   fotoUri: string;
   fecha: string;
   resuelto: boolean;
+  resueltoEn?: string;
 }
 
 export interface ResultadoCoincidencia {
   reporteId: string;
   similitud: number;
   motivo: string;
+}
+
+export interface MensajeAsistente {
+  id: string;
+  rol: 'usuario' | 'asistente';
+  texto: string;
+  timestamp: string;
+  reportesRelacionados?: ReporteMascota[];
 }

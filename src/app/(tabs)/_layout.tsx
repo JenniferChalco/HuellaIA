@@ -9,30 +9,40 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: colors.card,
           borderTopColor: colors.border,
+          height: 60,
+          paddingBottom: 8,
+          paddingTop: 8,
         },
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textMuted,
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: 'bold',
+        },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Explorar',
-          tabBarIcon: () => null,
         }}
       />
       <Tabs.Screen
         name="reportar"
         options={{
           title: 'Reportar',
-          tabBarIcon: () => null,
         }}
       />
       <Tabs.Screen
         name="buscar"
         options={{
           title: 'Buscar IA',
-          tabBarIcon: () => null,
+        }}
+      />
+      <Tabs.Screen
+        name="asistente"
+        options={{
+          title: 'Asistente IA',
         }}
       />
     </Tabs>

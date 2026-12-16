@@ -1,55 +1,36 @@
-import { useState, useCallback } from 'react';
-import { ReporteMascota, ResultadoCoincidencia } from '../types/mascota.types';
-import { mockReportes } from '../data/mockReportes';
-import { analizarMascotaConGemini, AnalisisGeminiResponse } from '@/shared/services/geminiService';
+import { useState, useMemo } from 'react';
+import { useReportesContext } from '../context/ReportesContext';
 
 export function useReportes() {
-  const [reportes, setReportes] = useState<ReporteMascota[]>(mockReportes);
-  const [filtro, setFiltro] = useState<'todos' | 'perdido' | 'encontrado'>('todos');
-  const [cargandoIA, setCargandoIA] = useState<boolean>(false);
-  const [ultimoAnalisis, setUltimoAnalisis] = useState<AnalisisGeminiResponse | null>(null);
+  const ctx = useReportesContext();
+  const [filtroTipo, setFiltroTipo] = useState<'todos' | 'perdido' | 'encontrado'>('todos');
+  const [busqueda, setBusqueda] = useState('');
 
-  const reportesFiltrados = reportes.filter((r) => {
-    if (filtro === 'todos') return true;
-    return r.tipo === filtro;
-  });
+  const reportesFiltrados = useMemo(() => {
+    return ctx.reportes.filter((r) => {
+      const coincideTipo = filtroTipo === 'todos' || r.tipo === filtroTipo;
+      if (!coincideTipo) return false;
+      if (!busqueda.trim()) return true;
 
-  const agregarReporte = useCallback((nuevo: Omit<ReporteMascota, 'id' | 'fecha' | 'resuelto'>) => {
-    const reporteCompleto: ReporteMascota = {
-      ...nuevo,
-      id: Date.now().toString(),
-      fecha: new Date().toISOString().split('T')[0],
-      resuelto: false,
-    };
-    setReportes((prev) => [reporteCompleto, ...prev]);
-  }, []);
-
-  const marcarResuelto = useCallback((id: string) => {
-    setReportes((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, resuelto: !r.resuelto } : r))
-    );
-  }, []);
-
-  const analizarFoto = useCallback(async (imageBase64: string) => {
-    setCargandoIA(true);
-    try {
-      const resultado = await analizarMascotaConGemini(imageBase64, reportes);
-      setUltimoAnalisis(resultado);
-      return resultado;
-    } finally {
-      setCargandoIA(false);
-    }
-  }, [reportes]);
+      const q = busqueda.toLowerCase().trim();
+      return (
+        r.nombre.toLowerCase().includes(q) ||
+        r.zona.toLowerCase().includes(q) ||
+        r.color.toLowerCase().includes(q) ||
+        r.especie.toLowerCase().includes(q) ||
+        r.descripcion.toLowerCase().includes(q)
+      );
+    });
+  }, [ctx.reportes, filtroTipo, busqueda]);
 
   return {
+    ...ctx,
     reportes: reportesFiltrados,
-    todosReportes: reportes,
-    filtro,
-    setFiltro,
-    agregarReporte,
-    marcarResuelto,
-    analizarFoto,
-    cargandoIA,
-    ultimoAnalisis,
+    todosReportes: ctx.reportes,
+    filtro: filtroTipo,
+    setFiltro: setFiltroTipo,
+    busqueda,
+    setBusqueda,
+    limpiarBusqueda: () => setBusqueda(''),
   };
 }
